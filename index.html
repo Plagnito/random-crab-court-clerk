@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Crab Court Clerk — Littoral Law Game</title>
+    <meta name="description" content="Stamp the right ruling for a string of strange little seaside cases." />
+    <meta property="og:title" content="Crab Court Clerk" />
+    <meta property="og:description" content="A tiny seaside legal-logic game." />
+    <meta property="og:type" content="website" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#263c47" />
+    <link rel="canonical" href="./" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A6%80%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="sun-wash" aria-hidden="true"></div>
+    <main class="shell">
+      <header class="topbar">
+        <a href="./" class="court-mark" aria-label="Start a fresh Crab Court Clerk session">
+          <span class="crab-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span><small>LITTORAL</small><b>CRAB COURT</b></span>
+        </a>
+        <div class="court-time"><span class="wave">⌇</span><span>THIRD TIDE / OPEN SESSION</span><span class="time-divider"></span><strong id="sessionStamp">08:40</strong></div>
+      </header>
+
+      <section class="title-row">
+        <div>
+          <p class="eyebrow">APPOINTED CLERK · DESK 02</p>
+          <h1>Make it <em>official.</em></h1>
+        </div>
+        <p class="intro-copy">The coast has many laws. Today, all of them are your problem.</p>
+      </section>
+
+      <section class="court-layout">
+        <section class="docket" aria-labelledby="caseTitle">
+          <div class="docket-bar">
+            <span>MATTER <b id="caseNumber">01 / 08</b></span>
+            <span id="caseStatus">AWAITING YOUR STAMP</span>
+          </div>
+          <div class="paper">
+            <div class="paper-corner" aria-hidden="true">⌁</div>
+            <p class="case-label">THE COURT HAS RECEIVED</p>
+            <h2 id="caseTitle">A tide-marked lantern shell</h2>
+            <p id="caseStory" class="case-story">A fisher says it was borrowed for one moonless supper, but it still glows from inside the evidence drawer.</p>
+            <div class="evidence-block">
+              <span class="block-label">EVIDENCE MARKS</span>
+              <div id="evidenceMarks" class="evidence-marks" aria-label="Evidence marks"></div>
+            </div>
+            <div class="stamp-zone">
+              <p class="block-label">CHOOSE A RULING</p>
+              <div class="rulings" role="group" aria-label="Available rulings">
+                <button class="ruling return" data-ruling="return" type="button"><span class="stamp-glyph">↩</span><span><b>RETURN</b><small>to its rightful tide</small></span></button>
+                <button class="ruling tether" data-ruling="tether" type="button"><span class="stamp-glyph">⌇</span><span><b>TETHER</b><small>until the water calms</small></span></button>
+                <button class="ruling quarantine" data-ruling="quarantine" type="button"><span class="stamp-glyph">◒</span><span><b>QUARANTINE</b><small>behind the salt glass</small></span></button>
+              </div>
+            </div>
+            <p id="clerkNote" class="clerk-note" aria-live="polite">Review the evidence marks, then press your stamp.</p>
+          </div>
+        </section>
+
+        <aside class="ledger" aria-label="Tide code and session record">
+          <section class="ledger-section code-section">
+            <div class="ledger-head"><span>THE TIDE CODE</span><span>§ 4</span></div>
+            <p class="code-intro">When several laws apply, follow the first law in this list.</p>
+            <ol class="code-list">
+              <li><span class="code-no">I</span><div><b>UNKNOWN</b><small>Origin uncertain? Quarantine it.</small></div><strong>◒</strong></li>
+              <li><span class="code-no">II</span><div><b>DRIFTING</b><small>Leaving its shore? Tether it.</small></div><strong>⌇</strong></li>
+              <li><span class="code-no">III</span><div><b>BORROWED</b><small>Someone owns it? Return it.</small></div><strong>↩</strong></li>
+            </ol>
+          </section>
+
+          <section class="ledger-section record-section">
+            <div class="ledger-head"><span>SESSION RECORD</span><span id="recordState">IN PROGRESS</span></div>
+            <div class="record-grid">
+              <div><small>CLEAN RULINGS</small><b id="correctCount">00</b></div>
+              <div><small>CLERK CORRECTIONS</small><b id="mistakeCount">00</b></div>
+            </div>
+            <div id="caseDots" class="case-dots" aria-label="Case progress"></div>
+          </section>
+
+          <section class="ledger-section note-section">
+            <div class="ledger-head"><span>JUDGE'S NOTE</span><span>🦀</span></div>
+            <p id="judgeNote">“Do not confuse a borrowed thing with a mysterious thing. The sea notices.”</p>
+          </section>
+        </aside>
+      </section>
+
+      <footer><span>CRAB COURT CLERK / A LOCAL SESSION</span><span>READ THE CODE. TRUST THE CRAB.</span></footer>
+    </main>
+
+    <div id="resultDialog" class="result-dialog" role="dialog" aria-modal="true" aria-labelledby="resultTitle" hidden>
+      <section class="result-card">
+        <div class="wax-seal" aria-hidden="true">⚖</div>
+        <p class="eyebrow">SESSION ADJOURNED</p>
+        <h2 id="resultTitle">A flawless <em>tide record.</em></h2>
+        <p id="resultCopy">The court accepts your handwriting and nobody has been pinched.</p>
+        <div class="result-numbers"><span><small>CLEAN RULINGS</small><b id="finalCorrect">8 / 8</b></span><span><small>CORRECTIONS</small><b id="finalMistakes">0</b></span></div>
+        <button id="newSessionButton" class="new-session" type="button">Open a new session <span aria-hidden="true">→</span></button>
+      </section>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
